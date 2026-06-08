@@ -1,91 +1,44 @@
 # ma-search
 
-Discovery-first research for agents that need to find what categories miss.
+**Discovery-first research for agents — find what fixed categories miss.**
 
-`ma-search` is a standalone research skill for Codex, Claude, and local agent
-systems. It turns broad questions into structured investigations, searches
-before it classifies, preserves local and non-standard language, and turns
-evidence into usable research maps, reports, and opportunity models.
+Most research tools organize too early. They start with a fixed keyword list,
+drop everything into boxes they already know, and quietly lose the most useful
+part: the messy, local, emerging signals that don't fit yet.
 
-Most research workflows organize too early. They start with fixed categories,
-then force everything into the boxes they already know. `ma-search` does the
-opposite: it collects raw market terms, community language, recruiting patterns,
-reward structures, edge cases, and weak signals first. The taxonomy comes later,
-after the field has been explored.
+`ma-search` does the opposite. It **searches before it classifies** — collecting
+raw market terms, community language, recruiting patterns, reward structures,
+and weak signals first, then building the taxonomy *after* the field has been
+explored. The result is research that surfaces hidden examples, keeps local
+vocabulary intact, and turns evidence into usable opportunity models.
 
-## Why ma-search
+A standalone research skill for **Codex, Claude, and local agent systems**.
 
-Use `ma-search` when a shallow summary is not enough and a fixed keyword list
-would miss the useful parts.
+---
 
-- Find hidden examples, local expressions, and emerging patterns.
-- Separate raw terms from normalized models.
-- Track weak evidence instead of hiding it.
-- Compare Korea and global markets without flattening local context.
-- Convert research findings into practical opportunity models.
-- Keep a coverage ledger so gaps, suppressed candidates, and unresolved items
-  stay visible.
+## Why it's different
 
-## What it does
+Most "deep research" flattens everything into a generic summary. `ma-search`
+keeps the texture:
 
-`ma-search` runs a discovery-first pipeline built around:
+- **Discovery before classification** — it finds the candidates first, names the
+  categories last. Nothing useful gets pre-filtered into a box.
+- **Local terms are evidence, not noise** — compares Korea and global markets
+  without erasing the local vocabulary that actually carries the signal.
+- **Weak signals stay visible** — repeated-but-unproven candidates are *labeled*
+  (`unresolved`), never silently deleted.
+- **A coverage ledger you can audit** — gaps, suppressed candidates, and
+  weak-evidence items are tracked openly, so you see what was *not* covered.
+- **From evidence to opportunity** — for business/product/monetization topics, it
+  synthesizes new opportunity models (with assets, risks, and a one-week
+  experiment) grounded in observed patterns — not invented from scratch.
 
-- question reframing
-- discovery planning
-- open-world discovery
-- candidate normalization
-- dynamic taxonomy
-- evidence search
-- coverage ledger analysis
-- targeted gap search
-- synthesis
-- opportunity design
-- self-verification
-- wiki ingest
+If a shallow summary is enough, you don't need this. If a fixed keyword list
+would miss the good parts, this is built for exactly that.
 
-It is especially useful for trend research, market mapping, monetization
-research, product strategy, competitive discovery, and "find as many real
-examples as possible" requests.
+---
 
-## Best for
-
-- Trend scans where the important signals are still messy.
-- Market research where users, communities, and platforms use different names
-  for the same behavior.
-- Monetization research that needs actual earning patterns, not generic
-  business-model labels.
-- Korea/global comparisons where local vocabulary and platform dynamics matter.
-- Product, strategy, and growth work that needs both evidence and new options.
-- Deep research requests that need source quality, freshness, and coverage
-  checks.
-
-## How it works
-
-The canonical pipeline is:
-
-```text
-Request Intake
-  -> Question Reframing
-  -> Discovery Planning
-  -> Open-World Discovery
-  -> Candidate Normalization
-  -> Dynamic Taxonomy
-  -> Evidence Search
-  -> Analysis + Coverage Ledger
-  -> Targeted Gap Search
-  -> Synthesis
-  -> Opportunity Design
-  -> Self-Verify + Output Routing
-  -> Wiki Ingest
-```
-
-The same pipeline supports quick, standard, deep, and full research depths. Deep
-and full modes do not switch to a different system; they increase discovery
-breadth, evidence strength, gap search, and self-verification.
-
-## Install
-
-Clone the repository and run the installer:
+## Quick start
 
 ```bash
 git clone https://github.com/mane23-ai/ma-search.git
@@ -93,73 +46,48 @@ cd ma-search
 ./install.sh
 ```
 
-The installer copies the skill into:
-
-```text
-~/.agents/skills/research
-```
-
-If an existing research skill is already installed there, the installer creates
-a timestamped backup under:
-
-```text
-~/.agents/backups/
-```
-
-## Use
-
-Trigger it directly:
+The installer copies the skill into `~/.agents/skills/research` (and backs up any
+existing one under `~/.agents/backups/`). Then just call it:
 
 ```text
 /research "요즘 AI 수익화 방식 최대한 많이 조사해줘"
-```
-
-Or use the short alias:
-
-```text
 ds "한국에서 뜨는 로컬 서비스 모델 찾아줘"
 ```
 
-Good prompts include:
+`/research` (or the short alias `ds`) works for trend scans, market mapping,
+monetization research, competitive discovery, and "find as many real examples as
+possible" requests.
+
+### Prompts that play to its strengths
 
 ```text
 /research "B2B SaaS에서 아직 덜 알려진 리드 생성 방식을 한국과 글로벌로 나눠 조사해줘"
 /research "creator economy에서 새롭게 등장한 수익화 모델을 사례 중심으로 정리해줘"
-/research "AI agent 시장의 숨은 vertical use case를 최대한 많이 찾아줘"
 ds "일본과 한국에서 커뮤니티 기반 커머스가 돈 버는 방식 비교해줘"
 ```
 
-## Output style
+---
 
-A typical report includes:
+## What you get
 
-- a direct one-line answer
-- reframed research question
-- discovery snapshot
-- candidate map
-- normalized model structure
-- local, emergent, and hidden models
-- unresolved candidates
-- implications
-- next actions
-- follow-up questions
-- sources
+A typical report includes a direct one-line answer, a reframed research question,
+a discovery snapshot, a candidate map, a normalized model structure
+(established / emergent / **local-only** / **unresolved**), implications, next
+actions, follow-up questions, and sources. Business and strategy topics also get
+opportunity cards with evidence, required assets, risks, and a one-week
+experiment.
 
-For business, product, strategy, and monetization topics, `ma-search` can also
-produce opportunity cards with the model structure, evidence, required assets,
-risks, and a one-week experiment.
+It runs on a single discovery-first pipeline, with `quick / standard / deep /
+full` depths that scale breadth and rigor rather than switching systems:
 
-## Repository layout
+```text
+Request Intake → Question Reframing → Discovery Planning → Open-World Discovery
+→ Candidate Normalization → Dynamic Taxonomy → Evidence Search
+→ Analysis + Coverage Ledger → Targeted Gap Search → Synthesis
+→ Opportunity Design → Self-Verify → Wiki Ingest
+```
 
-- `SKILL.md`: top-level skill definition and trigger behavior
-- `orchestrator/`: canonical pipeline, stage contracts, and fallback routing
-- `agents/`: role definitions, configs, prompts, and protocols
-- `references/`: schemas, templates, source guides, and workflow references
-- `quality/`: citation, fact-checking, freshness, disclaimer, and rubric rules
-- `methodology/`: supporting evaluation frameworks
-- `safeguards/`: fallback, source health, progress, and conflict handling rules
-- `mcp/`: MCP integration notes
-- `install.sh`: local installer for agent skill workspaces
+---
 
 ## Philosophy
 
@@ -168,11 +96,28 @@ risks, and a one-week experiment.
 - Local terms are evidence, not noise.
 - Weak but repeated signals should be labeled, not deleted.
 - Unresolved candidates should remain visible.
-- Opportunity ideas must be synthesized from observed patterns, not invented
-  from scratch.
+- Opportunity ideas are synthesized from observed patterns, not invented.
 
-## Notes
+---
 
-This repository packages the `research` skill independently from a larger local
-agent workspace. The source of truth for the runtime behavior is `SKILL.md`, with
-the canonical pipeline defined in `orchestrator/orchestrator.md`.
+## Repository layout
+
+| Path | What's inside |
+|---|---|
+| `SKILL.md` | Top-level skill definition and trigger behavior |
+| `orchestrator/` | Canonical pipeline, stage contracts, fallback routing |
+| `agents/` | Role definitions, configs, prompts, protocols |
+| `references/` | Schemas, templates, source guides, workflow references |
+| `quality/` | Citation, fact-checking, freshness, disclaimer, rubric rules |
+| `methodology/` | Supporting evaluation frameworks |
+| `safeguards/` | Fallback, source health, progress, conflict handling |
+| `mcp/` | MCP integration notes |
+| `install.sh` | Local installer for agent skill workspaces |
+
+The source of truth for runtime behavior is `SKILL.md`; the canonical pipeline is
+defined in `orchestrator/orchestrator.md`.
+
+---
+
+If `ma-search` saves you from a shallow answer, **star the repo** — it helps
+other agent builders find it.
